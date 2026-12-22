@@ -1,28 +1,28 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
+import recorded from "./data/explorer.json";
 import { parseBlockchair, parseExplorer } from "./lib/parse";
 import { Poller, type Snapshot } from "./lib/poller";
 
-export const explorer = new Poller("https://mainnet.zcashexplorer.app/api/v1/blockchain-info", parseExplorer, 60_000);
+/** Dated copy written by scripts/snapshot.mjs. The interface always shows its date. */
+export const ledger = { ...parseExplorer(recorded.response).data, takenAt: Date.parse(recorded.takenAt) };
+
 export const blockchair = new Poller("https://api.blockchair.com/zcash/stats", parseBlockchair, 120_000);
 
 export function useSnapshot<T>(poller: Poller<T>): Snapshot<T> {
   return useSyncExternalStore(poller.subscribe, poller.getSnapshot);
 }
 
-/** Runs both pollers while the tab is visible. */
+/** Polls while the tab is visible. */
 export function usePolling(): void {
   useEffect(() => {
     const sync = () => {
-      for (const poller of [explorer, blockchair]) {
-        if (document.hidden) poller.stop();
-        else poller.start();
-      }
+      if (document.hidden) blockchair.stop();
+      else blockchair.start();
     };
     sync();
     document.addEventListener("visibilitychange", sync);
     return () => {
       document.removeEventListener("visibilitychange", sync);
-      explorer.stop();
       blockchair.stop();
     };
   }, []);

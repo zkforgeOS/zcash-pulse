@@ -28,6 +28,7 @@ export interface ExplorerData {
 export interface BlockchairData {
   blocks24h: number;
   height: number | null;
+  difficulty: number | null;
   latestBlockAt: number | null;
   transactions24h: number | null;
   hashrate: number | null;
@@ -136,6 +137,7 @@ export function parseBlockchair(raw: unknown): Parsed<BlockchairData> {
     data: {
       blocks24h,
       height: count(data.best_block_height),
+      difficulty: positive(data.difficulty),
       latestBlockAt: parseUtc(data.best_block_time),
       transactions24h: count(data.transactions_24h),
       hashrate: positive(hashrate),

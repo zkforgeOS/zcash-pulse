@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { age, splitZec } from "./lib/format";
+import { age, splitZec, utcMinute } from "./lib/format";
 import type { Snapshot } from "./lib/poller";
 
 export const EXPLORER = "Zcash Explorer";
@@ -12,6 +12,15 @@ export function Provenance({ source, snap, now }: { source: string; snap: AnySna
   return (
     <p className={snap.error ? "prov bad" : "prov"}>
       {source}, {snap.dataAt !== null ? <span className="num">{age(snap.dataAt, now)}</span> : snap.error ? "unavailable" : "loading"}
+    </p>
+  );
+}
+
+/** Provenance for the dated copy of the explorer data. */
+export function Dated({ takenAt, now }: { takenAt: number; now: number }) {
+  return (
+    <p className="prov">
+      {EXPLORER} snapshot, <span className="num">{utcMinute(takenAt)}</span>, <span className="num">{age(takenAt, now)}</span>
     </p>
   );
 }

@@ -43,6 +43,7 @@ export const blockchairFixture = {
     mempool_transactions: 7,
     mempool_size: 41858,
     best_block_height: 3705052,
+    difficulty: 119979761.36554226,
     best_block_time: "2026-12-22 22:40:02",
     median_transaction_fee_24h: 3000,
     hashrate_24h: "40375612800",
