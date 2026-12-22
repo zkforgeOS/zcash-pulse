@@ -1,5 +1,9 @@
 # Zcash Pulse
 
+[Open the application](https://zcash-pulse.apps.zkforge.fun) | [Development timeline](https://zkforge.fun/applications/zcash-pulse)
+
+![Screenshot of Zcash Pulse](docs/screenshot.png)
+
 A single page of Zcash mainnet statistics: live network numbers from Blockchair, and supply, pools and upgrades from a dated explorer snapshot. Every group of numbers names its source and its age.
 
 ## Features
